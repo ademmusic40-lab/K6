@@ -1,0 +1,4 @@
+*{box-sizing:border-box}body{margin:0;font:17px system-ui;color:#e5e7eb}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(760px,90vw);background:#111827;padding:32px;border:1px solid #334155;border-radius:16px;box-shadow:0 20px 70px #0009}header,footer{display:flex;justify-content:space-between;align-items:center}header{color:#60a5fa;font-weight:700}#timer{color:#fbbf24}#progress{color:#94a3b8}button{background:#2563eb;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}#options button{display:block;width:100%;text-align:left;margin:12px 0;background:#243247}#options button.selected{outline:2px solid #60a5fa;background:#1e40af}footer{margin-top:24px}#cancel{background:#7f1d1d}
+
+/* K5.3 keyboard focus */
+main button:focus-visible,main a:focus-visible,main [role="button"]:focus-visible{outline:2px solid #62e3b5;outline-offset:-2px}

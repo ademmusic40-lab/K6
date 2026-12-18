@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS ub_bank_accounts (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ citizenid VARCHAR(50) NOT NULL UNIQUE,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS ub_bank_transfers (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ sender VARCHAR(50) NOT NULL, recipient VARCHAR(50) NOT NULL,
+ amount BIGINT UNSIGNED NOT NULL, fee INT UNSIGNED NOT NULL,
+ status ENUM('debiting','pending','crediting','completed','rejected') NOT NULL DEFAULT 'debiting',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ INDEX(recipient,status,id), INDEX(sender,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO ub_bank_accounts (citizenid) SELECT citizenid FROM players;

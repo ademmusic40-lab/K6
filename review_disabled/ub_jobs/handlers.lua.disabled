@@ -1,0 +1,189 @@
+-- ub_jobs / server / handlers.lua  (specijalni i ilegalni poslovi, sa serverskim provjerama)
+
+local PendingRepairs = {}   -- [customerSrc] = { mech = src, price = n, at = os.time() }
+local Cooldowns = {}        -- [key] = os.time()
+local RepairGrant = {}      -- [src] = os.time() (pravo na trajnu popravku vozila)
+
+local function notify(src, title, desc, kind)
+    TriggerClientEvent('ox_lib:notify', src, { title = title, description = desc, type = kind or 'inform' })
+end
+
+local function OnCooldown(key, seconds)
+    local now = os.time()
+    if Cooldowns[key] and (now - Cooldowns[key]) < seconds then return true end
+    Cooldowns[key] = now
+    return false
+end
+
+-- MEHANIČAR ---------------------------------------------------------------
+RegisterNetEvent('ub_jobs:server:mechanicOfferRepair', function(targetId, price)
+    local src = source
+    targetId = tonumber(targetId)
+    price = math.floor(tonumber(price) or 100)
+    if ActiveCivilJobs[src] ~= 'mehanicar' then return end
+    if not CheckJobLicense(src,'mehanicar') then return end
+    if price < 20 or price > 2000 then return notify(src, 'Mehaničar', 'Cijena mora biti između $20 i $2000.', 'error') end
+    if not targetId or targetId == src or not GetPlayerPed(targetId) or GetPlayerPed(targetId) == 0 then return end
+    if not IsNear2D(src, GetEntityCoords(GetPlayerPed(targetId)), 12.0) then return end
+    PendingRepairs[targetId] = { mech = src, price = price, at = os.time() }
+    TriggerClientEvent('ub_jobs:client:receiveMechOffer', targetId, src, price)
+end)
+
+RegisterNetEvent('ub_jobs:server:mechanicAcceptRepair', function()
+    local customerSrc = source
+    local offer = PendingRepairs[customerSrc]
+    PendingRepairs[customerSrc] = nil
+    if not offer or (os.time() - offer.at) > 60 then return end
+    if ActiveCivilJobs[offer.mech] ~= 'mehanicar' then return end
+    if not CheckJobLicense(offer.mech,'mehanicar') then return end
+
+    local cust = exports.qbx_core:GetPlayer(customerSrc)
+    local mech = exports.qbx_core:GetPlayer(offer.mech)
+    if not cust or not mech then return end
+    if (cust.PlayerData.money.cash or 0) < offer.price then
+        return notify(customerSrc, 'Popravka', 'Nemaš dovoljno keša!', 'error')
+    end
+
+    cust.Functions.RemoveMoney('cash', offer.price, 'ub-mech-repair')
+    local mechCut = math.floor(offer.price * 0.75) -- 25% ide na dijelove
+    mech.Functions.AddMoney('cash', mechCut, 'ub-mech-earn')
+    RepairGrant[customerSrc] = os.time()
+    TriggerClientEvent('ub_jobs:client:applyFullVehicleRepair', customerSrc)
+    notify(offer.mech, 'Popravka završena', 'Zaradio si +$' .. mechCut .. ' (25% odbijeno za dijelove).', 'success')
+end)
+
+-- popravka vozila bez vlasnika (NPC / klupsko vozilo)
+RegisterNetEvent('ub_jobs:server:mechNpcRepairDone', function()
+    local src = source
+    if ActiveCivilJobs[src] ~= 'mehanicar' then return end
+    if not CheckJobLicense(src,'mehanicar') then return end
+    if OnCooldown('mech' .. src, 20) then return end
+    RepairGrant[src] = os.time()
+    PayJobServer(src, 'mehanicar', math.random(50, 110), 'npc')
+end)
+
+RegisterNetEvent('ub_jobs:server:savePermanentRepair', function(plate, orgVehId)
+    local src = source
+    -- trajna popravka samo nakon plaćene ponude ili odrađene popravke (grant važi 30 s, jednokratno)
+    local g = RepairGrant[src]
+    RepairGrant[src] = nil
+    if not g or (os.time() - g) > 30 then return end
+    exports.ub_factions:RepairVehiclePermanent(plate, orgVehId)
+end)
+
+-- ŠLEPA -------------------------------------------------------------------
+RegisterNetEvent('ub_jobs:server:towDelivered', function()
+    local src = source
+    if ActiveCivilJobs[src] ~= 'slepa' then return end
+    if not CheckJobLicense(src,'slepa') then return end
+    local yard = JobsConfig.ImpoundYard
+    if not IsNear2D(src, yard.coords, yard.radius) then
+        return notify(src, 'Šlepa', 'Moraš biti na deponiji!', 'error')
+    end
+    if OnCooldown('tow' .. src, 20) then return end
+    PayJobServer(src, 'slepa', math.random(60, 115), 'tow')
+end)
+
+-- DOSTAVLJAČ ROBE ------------------------------------------------------------
+RegisterNetEvent('ub_jobs:server:restockNearestBiz', function()
+    local src = source
+    if ActiveCivilJobs[src] ~= 'dostavljac' then return end
+    if not CheckJobLicense(src,'dostavljac') then return end
+    if GetVehiclePedIsIn(GetPlayerPed(src), false) == 0 then
+        return notify(src, 'Dostava', 'Moraš biti u kamionu!', 'error')
+    end
+    if OnCooldown('restock' .. src, 20) then return end
+
+    local pc = GetEntityCoords(GetPlayerPed(src))
+    local businesses = MySQL.query.await('SELECT id, label, enter_x, enter_y, enter_z FROM ub_properties WHERE slot_cmd = "bizz"') or {}
+    for _, b in ipairs(businesses) do
+        local dx, dy = pc.x - b.enter_x, pc.y - b.enter_y
+        if (dx * dx + dy * dy) < (20.0 * 20.0) then
+            MySQL.update.await('UPDATE ub_properties SET stock = stock + 50 WHERE id = ?', { b.id })
+            PayJobServer(src, 'dostavljac', 95, 'restock')
+            return notify(src, 'Roba isporučena!', 'Napunio si zalihe za ' .. b.label, 'success')
+        end
+    end
+    notify(src, 'Greška', 'Nisi pored ulaza nijednog biznisa!', 'error')
+end)
+
+-- ULIČNI DILER -----------------------------------------------------------------
+RegisterNetEvent('ub_jobs:server:sellDrugOnTurf', function()
+    local src = source
+    if IsServerPolice(src) then return end
+    local p = exports.qbx_core:GetPlayer(src)
+    if not p or not p.PlayerData.gang or p.PlayerData.gang.name == 'none' then
+        return notify(src, 'Diler', 'Moraš biti član bande!', 'error')
+    end
+    if OnCooldown('drug' .. src, 8) then return end
+
+    local coords = GetEntityCoords(GetPlayerPed(src))
+    local turfOwner, turfName = exports.ub_factions:GetTurfAtCoords(coords)
+    if turfOwner ~= p.PlayerData.gang.name then
+        return notify(src, 'Pogrešna teritorija', 'Drogu možeš prodavati samo na teritoriji svoje bande!', 'error')
+    end
+    if (exports.ox_inventory:GetItemCount(src, 'weed_bag') or 0) < 1 then
+        return notify(src, 'Nema robe', 'Nemaš paketića robe (weed_bag)!', 'error')
+    end
+
+    exports.ox_inventory:RemoveItem(src, 'weed_bag', 1)
+    local pay = math.random(65, 110)
+    p.Functions.AddMoney('cash', pay, 'ub-drug-sale')
+    notify(src, 'Prodato (' .. tostring(turfName) .. ')', 'Prodao si paketić za +$' .. pay .. '!', 'success')
+end)
+
+-- DŽEPAROŠ -------------------------------------------------------------------
+RegisterCommand('kradi', function(src, args)
+    if src == 0 or IsServerPolice(src) then return end
+    local tid = tonumber(args[1])
+    if not tid or tid == src or GetPlayerPed(tid) == 0 then return end
+    if #(GetEntityCoords(GetPlayerPed(src)) - GetEntityCoords(GetPlayerPed(tid))) > 2.5 then return end
+    if OnCooldown('steal' .. src, 30) then return notify(src, 'Džeparoš', 'Pričekaj prije sljedeće krađe.', 'error') end
+
+    local thief = exports.qbx_core:GetPlayer(src)
+    local victim = exports.qbx_core:GetPlayer(tid)
+    if not thief or not victim then return end
+
+    local vCash = victim.PlayerData.money.cash or 0
+    if vCash < 30 then
+        return notify(src, 'Džeparoš', 'Žrtva nema dovoljno keša u džepu.', 'error')
+    end
+
+    local stealAmt = math.min(180, math.floor(vCash * 0.25))
+    victim.Functions.RemoveMoney('cash', stealAmt, 'ub-pickpocket')
+    thief.Functions.AddMoney('cash', stealAmt, 'ub-pickpocket')
+    notify(src, 'Uspješna krađa!', 'Ukrao si $' .. stealAmt .. '!', 'success')
+    notify(tid, 'Opljačkan si!', 'Neko ti je upravo ukrao novčanik (-$' .. stealAmt .. ')!', 'error')
+end, false)
+
+-- HAKER BANKOMATA ---------------------------------------------------------------
+local AtmStarted = {}
+RegisterNetEvent('ub_jobs:server:atmHackStart', function()
+    local src = source
+    if IsServerPolice(src) then return end
+    AtmStarted[src] = os.time()
+end)
+
+RegisterNetEvent('ub_jobs:server:atmHackSuccess', function()
+    local src = source
+    if IsServerPolice(src) then return end
+    local started = AtmStarted[src]
+    AtmStarted[src] = nil
+    -- mora postojati započet hak (5-90 s ranije) i cooldown 3 min
+    if not started or (os.time() - started) < 5 or (os.time() - started) > 90 then return end
+    if OnCooldown('atm' .. src, 180) then return end
+    local p = exports.qbx_core:GetPlayer(src)
+    if not p then return end
+    local loot = math.random(180, 340)
+    p.Functions.AddMoney('cash', loot, 'ub-atm-hack')
+    TriggerClientEvent('ub_core:client:addWanted', src, 3, 'Hakovanje bankomata!')
+    TriggerEvent('ub_factions:server:alertMup', 'HAKOVANJE BANKOMATA', 'Prijavljeno obijanje ATM uređaja!', GetEntityCoords(GetPlayerPed(src)))
+    notify(src, 'ATM Hakovan!', 'Izvukao si +$' .. loot .. ' (+3 ★ WL)!', 'success')
+end)
+
+AddEventHandler('playerDropped', function()
+    local src = source
+    PendingRepairs[src] = nil
+    AtmStarted[src] = nil
+    RepairGrant[src] = nil
+end)

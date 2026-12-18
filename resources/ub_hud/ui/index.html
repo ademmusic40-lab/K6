@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ub_theme.css">
+</head>
+<body>
+<div id="root">
+
+  <!-- STATUS BAROVI (kraj radara) -->
+  <div id="status" class="hidden"></div>
+
+  <!-- NOVAC / LEVEL / POSAO (gore desno) -->
+  <div id="topright" class="hidden">
+    <div id="finance" class="hidden">
+    <div class="card money">
+      <div class="row"><span class="lbl">KEŠ</span><span class="val" id="cash">$0</span></div>
+      <div class="row"><span class="lbl">BANKA</span><span class="val small" id="bank">$0</span></div>
+    </div>
+    <div class="card info">
+      <div class="chips">
+        <span class="chip lvl" id="level">LVL 1</span>
+        <span class="chip job" id="job">Nezaposlen</span>
+      </div>
+      <div class="respect"><div class="bar"><i id="respectBar"></i></div><span id="respectTxt">0 / 3</span></div>
+    </div>
+    </div>
+    <div id="alerts"></div>
+  </div>
+
+  <!-- VOZILO -->
+  <div id="vehicle" class="hidden">
+    <div class="speed"><span id="speed">0</span><small>km/h</small></div>
+    <div class="vehicle-indicators">
+      <div id="engGauge" class="condition" role="img" aria-label="Stanje motora">
+        <span id="engIcon" class="condition-icon"></span><div class="condition-track"><i id="engBar"></i></div>
+      </div>
+      <div id="fuelGauge" class="condition" role="img" aria-label="Gorivo">
+        <span id="fuelIcon" class="condition-icon"></span><div class="condition-track"><i id="fuelBar"></i></div>
+      </div>
+      <span id="beltFlag" class="belt-indicator" role="img" aria-label="Sigurnosni pojas"></span>
+    </div>
+  </div>
+
+  <!-- ZADATAK POSLA -->
+  <div id="task" class="hidden card">
+    <div class="ttl" id="taskTitle"></div>
+    <div class="sub" id="taskSub"></div>
+    <div class="bar" id="taskBarWrap"><i id="taskBar"></i></div>
+    <div class="extra" id="taskExtra"></div>
+  </div>
+
+  <!-- TAB LISTA IGRAČA -->
+  <div id="score" class="panel hidden">
+    <div class="phead"><h1>UNITED BALKAN</h1><span id="scoreCount"></span></div>
+    <div class="thead"><span>ID</span><span>IME</span><span>LEVEL</span><span>PING</span></div>
+    <div id="scoreRows"></div>
+    <div id="scoreFooter"></div>
+  </div>
+
+  <!-- VELIKI PANELI -->
+  <div id="modal" class="hidden">
+    <div id="modalBox" class="panel big">
+      <div class="phead"><h1 id="modalTitle"></h1><button id="closeBtn">ESC ✕</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

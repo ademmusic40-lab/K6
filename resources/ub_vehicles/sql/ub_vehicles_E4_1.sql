@@ -1,0 +1,7 @@
+CREATE TABLE ub_insurance_claims (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ vin CHAR(36) NOT NULL, citizenid VARCHAR(50) NOT NULL, policy_id BIGINT UNSIGNED NOT NULL,
+ engine_health INT NOT NULL, body_health INT NOT NULL, cost INT UNSIGNED NOT NULL,
+ coverage INT UNSIGNED NOT NULL, status VARCHAR(24) NOT NULL DEFAULT 'pending',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX(vin,status), INDEX(policy_id,status)
+);

@@ -1,0 +1,69 @@
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;font:15px system-ui,sans-serif;color:#e5edf7;background:transparent} main{position:absolute;left:3vw;top:8vh;width:min(760px,65vw);height:84vh;background:#101722f5;border:1px solid #34445a;border-radius:18px;display:flex;flex-direction:column;box-shadow:0 20px 70px #0008;padding:22px} header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34445a;padding-bottom:14px} h1,h2{margin:5px 0 12px} small,footer,#count{color:#a5b5ca;letter-spacing:.05em} section{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0;padding:18px 0} aside,article{min-width:0;overflow:auto} input,select,button{font:inherit;border:1px solid #40536d;border-radius:8px;padding:10px;color:inherit;background:#202c3e} input,select{width:100%;margin-bottom:8px} button{cursor:pointer} button:hover:not(:disabled){border-color:#60a5fa} button:disabled{opacity:.4;cursor:default} #list button{width:100%;display:flex;justify-content:space-between;margin-bottom:6px;text-align:left;gap:8px} #list button.selected{border-color:#60a5fa;background:#263e5b} #list span:last-child,#cost strong{color:#6ee7a0} #specs div,#cost div{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #34445a} #preview,#buy{width:100%;margin-top:12px} #buy,#yes{background:#17613f} #confirm{padding:12px;border:1px solid #eab308;border-radius:8px;margin-top:10px} #notice{color:#fbbf24} footer{border-top:1px solid #34445a;padding-top:12px;font-size:12px}
+
+#test{width:100%;margin-top:10px}#timer{position:absolute;top:5vh;left:50%;transform:translateX(-50%);background:#101722;padding:14px 24px;border-radius:10px;color:#fbbf24;border:1px solid #40536d}
+#estate{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(940px,88vw);max-height:84vh;background:#111920;color:#eaf3f9;border:1px solid #345064;border-radius:15px;overflow:hidden;box-shadow:0 24px 90px #000a}
+#estate[hidden]{display:none!important}
+#estate header{padding:22px 26px;border-bottom:1px solid #2c3e49;display:flex;align-items:center;justify-content:space-between}
+#estate h1{margin:5px 0 0;font-size:25px}
+#estate .estate-body{display:grid;grid-template-columns:245px 1fr;min-height:380px;max-height:60vh;overflow:auto}
+#estate aside{border-right:1px solid #2c3e49;padding:16px;display:flex;flex-direction:column;gap:8px}
+#estate article{padding:24px;min-width:0}
+#estate h2{font-size:22px;margin:0 0 14px}
+#estate .estate-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+#estate .estate-meta>div{background:#1c2a34;padding:13px;border-radius:8px;color:#d9e8ef;line-height:1.5}
+#estate .estate-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#estate button{padding:11px 13px;border-radius:8px;border:1px solid #385567;background:#223746;color:#f0f6fa;cursor:pointer;text-align:left;font-size:14px}
+#estate button:hover:not(:disabled){background:#31536a}
+#estate button.primary{background:#17604d;border-color:#26856c}
+#estate button.danger{background:#55313a;border-color:#874851}
+#estate button:disabled{opacity:.45;cursor:default}
+#estate input{width:100%;padding:10px;color:#fff;background:#14212a;border:1px solid #385567;border-radius:6px;box-sizing:border-box}
+#estate form{display:grid;gap:10px;padding:15px;background:#1b2831;margin-top:15px;border-radius:8px}
+#estate footer{padding:12px 24px;min-height:36px;border-top:1px solid #2c3e49;color:#9dd4e9}
+
+#estate{height:auto;padding:0} #estate .estate-body{min-height:min(380px,48vh)} #estate footer{flex-shrink:0} @media(max-width:720px){#estate .estate-body{grid-template-columns:180px 1fr}#estate .estate-actions,#estate .estate-meta{grid-template-columns:1fr}}
+
+#estate .estate-list-item{display:flex;flex-direction:column;gap:5px;text-align:left;width:100%;align-items:flex-start}#estate .estate-list-item small{font-size:11px;color:#a6c1d0;letter-spacing:0}#estate .business-note{padding:10px 13px;background:#1a2933;border-left:3px solid #568ca7;border-radius:6px;font-size:13px;color:#b5c6d0}#estate-list select{width:100%;margin-bottom:12px;background:#162532}
+/* F2 owner management */
+#estate .business-nav,#estate .business-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#estate .business-tabs button{flex:1;min-width:95px}
+#estate .business-alert{background:#392b23;border-left:3px solid #d8a05a;padding:12px;border-radius:6px;color:#ffe6c4}
+#estate .business-prices,#estate .business-ledger{display:grid;gap:7px}
+#estate .business-price-row,#estate .business-ledger-row{display:grid;grid-template-columns:minmax(130px,1fr) auto auto auto;align-items:center;gap:10px;background:#1c2a34;padding:10px;border-radius:8px}
+#estate .business-ledger-row{grid-template-columns:minmax(140px,1fr) auto minmax(80px,auto)}
+#estate .business-price-row small,#estate .business-ledger-row small{display:block;font-size:11px;color:#a6c1d0;margin-top:4px}
+@media(max-width:720px){#estate .business-price-row{grid-template-columns:1fr auto}#estate .business-ledger-row{grid-template-columns:1fr auto}#estate .business-ledger-row small:last-child{grid-column:1/-1}}
+/* F3 stock/delivery UI */
+#estate .business-stock-row{display:grid;grid-template-columns:minmax(150px,1fr) auto auto;align-items:center;gap:10px;background:#1c2a34;padding:12px;border-radius:8px}
+#estate .business-stock-row small{display:block;color:#a6c1d0;margin-top:4px}
+#estate .business-stock-row progress{margin-top:8px;width:100%;height:7px;accent-color:#77b3ce}
+#estate .business-order{padding:14px;border:1px solid #456b80;background:#1b303d;border-radius:10px;margin-bottom:16px}
+#estate .business-order h3{margin:5px 0}
+#estate .business-order-steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#estate .business-order-steps span{background:#243d4b;border-radius:5px;padding:5px 9px;font-size:12px;color:#bdcbd1}
+#estate .business-order-steps .done{color:#9fe1b2;background:#234438}
+#estate-view>label select{display:block;width:100%;margin:7px 0 16px}
+@media(max-width:720px){#estate .business-stock-row{grid-template-columns:1fr 1fr}#estate .business-stock-row>div{grid-column:1/-1}}
+/* F4 buyer catalog */
+#estate .retail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#estate .retail-card{display:flex;flex-direction:column;gap:6px;padding:13px;border:1px solid #344d5d;border-radius:9px;background:#1c2a34}
+#estate .retail-card h3{margin:2px 0;color:#bce7f8;font-size:18px}
+#estate .retail-card small{color:#a6c1d0;font-size:12px}
+#estate .retail-card button{margin-top:auto}
+@media(max-width:720px){#estate .retail-grid{grid-template-columns:1fr}}
+/* F6 admin view in the same estate shell. */
+#estate .admin-company-list{display:grid;gap:7px}
+#estate .admin-company-list .selected{border-color:#62e3b5;background:#28463e}
+#estate .admin-config-form{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+#estate .admin-config-form label{color:#b5c6d0;display:grid;gap:6px;font-size:13px}
+#estate .admin-config-form input{margin:0}
+#estate .admin-config-form .admin-toggle{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+#estate .admin-config-form input[type=checkbox]{width:18px;height:18px;accent-color:#62e3b5}
+#estate .admin-config-form button[type=submit]{grid-column:1/-1}
+#estate .admin-confirm{margin-top:12px;display:grid;gap:8px}
+@media(max-width:720px){#estate .admin-config-form{grid-template-columns:1fr}}
+
+#estate .business-stock-row{grid-template-columns:minmax(150px,1fr) repeat(3,auto)}@media(max-width:900px){#estate .business-stock-row{grid-template-columns:1fr 1fr}#estate .business-stock-row>div{grid-column:1/-1}}
+
+/* K5.3 keyboard focus */
+main button:focus-visible,main a:focus-visible,main [role="button"]:focus-visible{outline:2px solid #62e3b5;outline-offset:-2px}

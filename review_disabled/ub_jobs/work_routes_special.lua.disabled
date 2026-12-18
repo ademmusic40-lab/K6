@@ -1,0 +1,94 @@
+-- MEHANIČAR (/popravi [cijena]) ---------------------------------------------------
+RegisterCommand('popravi', function(_, args)
+    if GetCurrentUbJob() ~= 'mehanicar' then return end
+    local price = tonumber(args[1]) or 100
+    local ped = PlayerPedId()
+    local veh = lib.getClosestVehicle(GetEntityCoords(ped), 4.5, false)
+    if not veh then return lib.notify({ title = 'Mehaničar', description = 'Nema vozila u blizini.', type = 'error' }) end
+
+    local driver = GetPedInVehicleSeat(veh, -1)
+    if driver ~= 0 and IsPedAPlayer(driver) then
+        local targetId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(driver))
+        TriggerServerEvent('ub_jobs:server:mechanicOfferRepair', targetId, price)
+        lib.notify({ title = 'Mehaničar', description = 'Ponuda za popravku ($' .. price .. ') poslata vozaču!', type = 'inform' })
+    else
+        if lib.progressBar({ duration = 5000, label = 'Popravka motora i limarije...', useWhileDead = false, canCancel = true,
+                anim = { dict = 'mini@repair', clip = 'fixing_a_ped' } }) then
+            SetVehicleFixed(veh)
+            SetVehicleEngineHealth(veh, 1000.0)
+            SetVehicleBodyHealth(veh, 1000.0)
+            TriggerServerEvent('ub_jobs:server:mechNpcRepairDone')
+            TriggerServerEvent('ub_jobs:server:savePermanentRepair', (GetVehicleNumberPlateText(veh) or ''):gsub('%s+', ''), Entity(veh).state.ubOrgVehId)
+        end
+    end
+end, false)
+
+RegisterNetEvent('ub_jobs:client:receiveMechOffer', function(mechSrc, price)
+    local res = lib.alertDialog({ header = 'Ponuda Mehaničara', content = 'Mehaničar nudi kompletnu popravku vozila za **$' .. price .. '**?', centered = true, cancel = true })
+    if res == 'confirm' then TriggerServerEvent('ub_jobs:server:mechanicAcceptRepair') end
+end)
+
+RegisterNetEvent('ub_jobs:client:applyFullVehicleRepair', function()
+    local veh = GetVehiclePedIsIn(PlayerPedId(), false)
+    if veh ~= 0 then
+        SetVehicleFixed(veh)
+        SetVehicleEngineHealth(veh, 1000.0)
+        SetVehicleBodyHealth(veh, 1000.0)
+        TriggerServerEvent('ub_jobs:server:savePermanentRepair', (GetVehicleNumberPlateText(veh) or ''):gsub('%s+', ''), Entity(veh).state.ubOrgVehId)
+    end
+end)
+
+-- VOZAČ ŠLEPE (/natovari i /istovari) -------------------------------------------------
+local towedVeh = nil
+RegisterCommand('natovari', function()
+    if GetCurrentUbJob() ~= 'slepa' then return end
+    local flatbed = GetVehiclePedIsIn(PlayerPedId(), false)
+    if flatbed == 0 then return lib.notify({ title = 'Šlepa', description = 'Moraš biti u šlepi.', type = 'error' }) end
+    local target = lib.getClosestVehicle(GetOffsetFromEntityInWorldCoords(flatbed, 0.0, -7.5, 0.0), 4.5, false)
+    if target and target ~= flatbed then
+        AttachEntityToEntity(target, flatbed, 20, -0.5, -5.0, 1.0, 0.0, 0.0, 0.0, false, false, true, false, 20, true)
+        towedVeh = target
+        lib.notify({ title = 'Šlepa', description = 'Vozilo natovareno! Odvezi ga na deponiju i kucaj /istovari.', type = 'success' })
+    else
+        lib.notify({ title = 'Šlepa', description = 'Nema vozila iza šlepe.', type = 'error' })
+    end
+end, false)
+
+RegisterCommand('istovari', function()
+    if GetCurrentUbJob() ~= 'slepa' or not towedVeh or not DoesEntityExist(towedVeh) then return end
+    local yard = JobsConfig.ImpoundYard
+    local p = GetEntityCoords(PlayerPedId())
+    if #(vec2(p.x, p.y) - vec2(yard.coords.x, yard.coords.y)) > yard.radius then
+        return lib.notify({ title = 'Šlepa', description = 'Moraš biti na deponiji!', type = 'error' })
+    end
+    DetachEntity(towedVeh, true, true)
+    DeleteEntity(towedVeh)
+    towedVeh = nil
+    TriggerServerEvent('ub_jobs:server:towDelivered')
+end, false)
+
+-- ILEGALNI POSLOVI ---------------------------------------------------------------------------
+RegisterCommand('prodajdrogu', function()
+    if IsPlayerPolice() then return end
+    if lib.progressBar({ duration = 3500, label = 'Prodaja robe na ulici...', useWhileDead = false, canCancel = true }) then
+        TriggerServerEvent('ub_jobs:server:sellDrugOnTurf')
+    end
+end, false)
+
+RegisterCommand('provala', function()
+    if IsPlayerPolice() then return end
+    if not lib.skillCheck({ 'easy', 'medium', 'hard' }, { 'e' }) then
+        return TriggerEvent('ub_core:client:addWanted', 3, 'Neuspjela provala u kuću!')
+    end
+    lib.notify({ title = 'Brava obijena!', description = 'Uspješno si obio bravu objekta!', type = 'success' })
+end, false)
+
+RegisterCommand('hakujatm', function()
+    if IsPlayerPolice() then return end
+    TriggerServerEvent('ub_jobs:server:atmHackStart')
+    if lib.skillCheck({ 'medium', 'medium', 'hard' }, { 'e' }) then
+        TriggerServerEvent('ub_jobs:server:atmHackSuccess')
+    else
+        TriggerEvent('ub_core:client:addWanted', 3, 'Neuspjelo hakovanje bankomata!')
+    end
+end, false)

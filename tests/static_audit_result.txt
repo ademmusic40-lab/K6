@@ -1,0 +1,3 @@
+38 literal NUI calls checked; 16 boot entries checked.
+10 active + 9 quarantined resources; 216 Lua parses; 18 JS parses; 132 literal callbacks.
+0 errors; 0 warnings.

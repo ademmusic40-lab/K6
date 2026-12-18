@@ -1,0 +1,3 @@
+# D1 – razvojna verzija
+Backup baze i resursa. Izvršiti sql/ub_autoskola_D1.sql na MariaDB nakon osnovne ub_schema.sql. Zamijeniti ub_autoskola, pokrenuti nakon ub_core B7. Postojeće dozvole ostaju sačuvane. Na starijem MySQL koji ne podržava ADD COLUMN IF NOT EXISTS potrebno je prilagoditi migraciju.
+D1 prikazuje katalog na postojećoj lokaciji. Stari nesigurni ispit je uklonjen; nema naplate niti izdavanja novih dozvola do D2–D4. API HasLicense(cid, category), GetLicenses(cid), CanApplyForLicense(cid, category) je samo serverski. Kategorije su velika slova iz konfiguracije. Kazneni bodovi, suspenzija, dokumenti i provjere poslova nisu implementirani u D1. Stare SQL kolone ostaju kompatibilne sa B7. Testirati postojeće dozvole, katalog i preduslove na razvojnom serveru.

@@ -1,0 +1,2 @@
+UBDocs={coords=vec3(-267.8,-958.4,31.2),radius=4.0,types={
+ id={label='Lična karta',first=0,replace=50}, driving={label='Vozačka dozvola',first=0,replace=75}, work={label='Radna knjižica',first=0,replace=25}, bank={label='Bankovna kartica',first=0,replace=50}, passport={label='Pasoš',first=250,replace=250}, health={label='Zdravstvena knjižica',first=25,replace=25,disabled=true}, vehicle={label='Saobraćajna dozvola',first=0,replace=50,disabled=true}, weapon={label='Dozvola za oružje',first=1500,replace=150,level=10,disabled=true}}}

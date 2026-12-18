@@ -1,0 +1,15 @@
+<!doctype html><html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ub_theme.css"><title>UB Gorivo</title></head><body>
+<aside id="hud" hidden><div class="hudtop"><span id="hudlabel">GORIVO</span><strong id="hudvalue"></strong></div><div class="track"><i id="hudbar"></i></div></aside>
+<main id="panel" hidden><header><div><div class="brand">UNITED BALKAN <span>FUEL</span></div><h1 id="heading">Dopuna vozila</h1><p id="station"></p></div><button id="close" aria-label="Zatvori">×</button></header>
+<section class="tank"><div><span id="fuelkind"></span><strong id="tankvalue"></strong></div><div class="track"><i id="tankbar"></i></div></section>
+<div class="metrics"><div><span>Cijena / jedinica</span><strong id="price"></strong></div><div><span>Raspoloživo</span><strong id="stock"></strong></div></div>
+<section id="selection"><label for="quantity">Količina <span id="maxlabel"></span></label><div class="quantity"><input id="quantity" type="number" min=".1" step=".1" value="1"><button type="button" id="max">Do vrha</button></div><input id="range" type="range" min=".1" step=".1"><div class="total"><div><span>Ukupno s bankovnog računa</span><strong id="total">$0</strong></div><div class="time"><span>Procjena vremena</span><strong id="time"></strong></div></div><button id="start" class="primary">Pokreni dopunu</button></section>
+<section id="progress" hidden><div class="progresslabel"><strong id="progressname">Dopuna u toku</strong><span id="progressamount"></span></div><div class="track big"><i id="progressbar"></i></div><div class="total"><div><span>Procijenjena količina</span><strong id="flow">0.0</strong></div><div class="time"><span>Ukupno</span><strong id="bill"></strong></div></div><p id="status">Ne pomjeraj vozilo. Naplata slijedi nakon potvrde servera.</p><button id="cancel">Prekini dopunu</button></section>
+<p id="error" role="alert"></p><footer>Sigurna naplata · Potvrda servera</footer></main><main id="tuning" hidden>
+<header><div><div class="brand">UNITED BALKAN <span>TUNING</span></div><h1 id="tune-title">Tuning</h1><p id="tune-location"></p></div><button id="tune-close" aria-label="Zatvori">×</button></header>
+<div id="tune-groups" aria-label="Kategorije"></div><div id="tune-parts"></div>
+<div id="tune-worker-row" hidden><label><input type="checkbox" id="tune-worker"> <span id="tune-worker-label"></span></label></div>
+<div class="tune-summary"><div><span>Odabrani dijelovi</span><strong id="tune-count">0</strong></div><div><span>Procjena cijene</span><strong id="tune-estimate">$0</strong></div></div>
+<div id="tune-confirm" hidden></div><button id="tune-quote" class="primary" disabled>Provjeri cijenu</button>
+<p id="tune-status" role="status"></p><div class="tune-camera"><button id="tune-left">← Rotiraj</button><button id="tune-right">Rotiraj →</button></div>
+</main><script src="app.js"></script><script src="tuning.js"></script><script src="keyboard.js"></script></body></html>

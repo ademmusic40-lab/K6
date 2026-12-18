@@ -1,0 +1,6 @@
+RegisterNetEvent('ub_showdown:client:enterArena', function()
+    local ped = PlayerPedId()
+    SetEntityCoords(ped, -245.4, -2015.8, 30.1, false, false, false, false)
+    GiveWeaponToPed(ped, GetHashKey('WEAPON_PISTOL50'), 150, false, true)
+    lib.notify({ title = 'Showdown Arena', description = 'Ušao si u arenu sa Desert Eagle-om!', type = 'warning' })
+end)

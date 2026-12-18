@@ -1,0 +1,1 @@
+Bočni zamah: melee@large_wpn@streamed_core / plyr_0_attack_0. Dostupnost i fazu udara provjeriti u FiveM-u. Udar se čuje lokalno igraču koji siječe; pucanje se reproducira klijentima unutar 35 m pri događaju pada. WAV efekti su sintetizirani, ne snimljeni. Nije testirano u igri. Restart ub_jobs nakon zamjene.

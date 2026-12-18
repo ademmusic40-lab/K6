@@ -1,0 +1,2 @@
+-- E7: Garage ownership, entrance access and all transitions live in ub_vehicles/server/commerce.lua.
+-- Legacy teleport, local display cars and direct payment handlers intentionally removed.

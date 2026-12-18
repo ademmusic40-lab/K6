@@ -1,0 +1,303 @@
+104 tables; 1008 expected columns
+38 literal NUI calls checked; 16 boot entries checked.
+10 active + 9 quarantined resources; 236 Lua parses; 18 JS parses; 169 literal callbacks.
+0 errors; 0 warnings.
+UnitedBalkan shared theme: seven UI resources plus common dialog bridge for seven callers
+E9 payday precheck, job snapshot race, base + earnings, replay, rent/finance failure, identity, unemployment passed
+[UB G7.0.1] STRUKTURA OK | 0 grešaka, 5 upozorenja. Payday: spreman
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_payday_runs.stage
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_payday_runs.PRIMARY
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_member_manage
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_pay_prepare
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_duty_begin
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_police_warrants.ub_warrant_subject_active
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_police_cases.ub_case_radar_once
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_inv_write
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_crime_wash_funds
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_ops.investigate_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_police_investigation_evidence.ub_inv_evidence_once
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_police_tow_finish
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_ops.warrant_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_ops.sentence_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_police_cases.ub_police_case_active
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_police_fine_settle
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_ops.arrest_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje jedinstveni indeks ub_police_evidence.ub_evidence_once
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_ops.radio_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_vehicle_rank_set
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_org_vehicles_config.rank_mask
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_loan_begin
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje procedura ub_org_authority_set
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje ub_organizations.authority_cid
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB G7 ERROR] Nedostaje players.charinfo
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB G7.0.1] STRUKTURA OK | 0 grešaka, 5 upozorenja. Payday: spreman
+[UB G7 WARN] F7.1: očekivano 15 NPC ruta
+[UB G7 WARN] Flota isključena konfiguracijom
+[UB G7 WARN] Isplata osiguranja isključena konfiguracijom
+[UB G7 WARN] NPC prodaja isključena konfiguracijom
+[UB G7 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB G7.0.1] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+E9 preflight readiness, permission, missing migration/index, dependency and conflict tests passed
+E9 VIP expiry, invalid tier, authorization, revoke, character change tests passed
+F7 freight mock: signed-in driver, reservation, arrival, time, travel, cancellation, teleport, replay
+G4.1 civil fleet: employment, licence, reservation, passenger, unauthorized driver, payday, job loss and reused source
+G1 all five illegal job commands and legacy ATM event pass server eligibility gate; no rewards
+E5.3 mocked job arrival/timer/replay/character tests passed
+F7.1 NPC mock: random server selection, explicit-key rejection, no repeat, toggle, independent stock, cooldown, shared limit, replay
+G1 client menu mock: shared context, creation, server mapping, cancel, member addition and member command passed
+G2 NUI mock: roster, offline actions, permission-based controls, explicit promotion, no leader transfer, token confirmation, cancel and inactive exit
+[UB G2] tests/test_org_g2_server.lua:31: SQL refused
+G2 server mock: private roster, stale revision, offline actions, hierarchy/permission subset, leader transfer denied, SQL rejection, eligible invite, inactive self-leave
+G3.1 authority mock: head-only grant, leader appointment and removal, scoped owner outside membership, protected leader, multiple organizations, revocation, private treasury boundary, character identity
+G3.1 NUI mock: main admin delegation/revoke with confirmation, owner commands, regular admin leader options hidden
+G3 shared NUI mock: separated balances, tokenized confirmation, cancel, restricted fields, pending warning and history
+G3 finance mock: role and ACE scope, grant/return, bank and classified cash separation, eligibility, one-use quotes, cap, public reserve, salary replay, save uncertainty
+G3 wallet mock: caller/character guard, legal bank, strict illegal cash debit/credit, unknown cash invalidation
+G4.1 automatic MUP floors, inheritance, exact allowlist, empty mask, legacy rank/permission fallback and model restriction
+[UB G4] tests/test_org_g4_assets.lua:100: stock
+[UB G4] tests/test_org_g4_assets.lua:100: stock
+G4 server mock: mapped fleet, scoped authority vs membership, license, rank, reservations/payday, unauthorized driver, stock, protected transfers, physical loan return, revocation, review, uniforms
+G4.1 ACL server mock: active leader, nonleader, nonexistent rank, revision and MUP lock
+G4 NUI mock: mapping confirmation, individual slot, captured uniform, GPS, vehicle/equipment issue and restore civilian outfit
+G5 NUI/GPS mock: shared menus, duty/radio controls, notice confirmation, rank/color settings, no-voice mode and marker cleanup
+G5 server mock: /f privacy and spam, durable duty, radio grants, public channel, service credentials, GPS/panic, ACL, notices, stale revision, disconnect and SQL outage
+G7 shared NUI mock: territory selection/GPS, confirm/cancel, server revision, wash quote/confirm, head mapping without client coordinates
+G7 server mock: head territory map/activation, rank, vehicle, custody, movement, cooldown, offline protection, defender warning and cancellation, capture ownership, neutralization, scoped export, classified RP fee, level/HQ, limit, revision, replay and disable
+G7.0.1 actual scheduler mock: due-only calls, no client amount/recipient input, multiple territories, restart, missed-hours non-backfill, disabled payout and transfer clock
+G1 registry mock: ACE, revision, mapping, rank and asset guards, legal/gang eligibility, SQL outage, invitation consent and identity passed
+G6.1 shared NUI mock: menu, confirmation, timer, canceled progress, missing identification, categories, read-only inventory/rever and history
+G6.1 document mock: physical presence, own serial/SQL, revoked/expired, active/suspended categories, missing identity, no bank/health, caller and changing inventory
+G6.1 police server mock: identity/duty/rank authority, distance/bucket/vehicle, RP reason, concurrent target, token/timer/replay, readonly inventory/rever/cash, provider hooks, role/character/SQL loss and history
+[ub_core finance] tests/test_police_g6_2_cash.lua:20: unique
+G6.2 finance mock: restricted caller, custody, classified-only debit, legal/bank preserved, journal-before-debit, duplicate guard, unknown cash, ambiguous failure
+G6.2 NUI mock: shared menu, inputs, confirmation, server-only state, stale packet, vehicle exit, cleanup
+[UB G6.2 review] 2 partial/unavailable
+[UB G6.2] Review #2 označen riješenim; novac/predmeti nepromijenjeni.
+[UB G6.2 review] 4 partial/unavailable
+G6.2 custody mock: role/duty, range/bucket, one detainee, escort, canonical stationary rear-seat vehicle, precise seizure, replay, review, release/recovery
+G6.3 NUI: tariff menu, D6 category, confirmation, payment ID, server-only prison HUD/reset
+G6.3 finance: wallet lock, caller/owner, exact bank debit, no replay, insufficient balance and ambiguous provider/save handling
+G6.5 fine requires matching radar evidence and confirmed identity
+G6.3 server: duty/ID/role/check, exact tariff and D6 points, verified record, owner bank payment once, intake, online time, escape, disconnect and release
+G6.4 client mock: unified menu, confirmation, assigned-only GPS and resolution, warrant issue/withdraw, civilian call/withdraw, unavailable record
+G6.4 server mock: rank/duty gates, verified ID, one warrant/check, cancellation/expiry, redacted dispatch, claim contention, release/off-duty, arrival, private GPS, disabled/replay-safe crime API
+G6.5 traffic mock: canonical plate/owner redaction, ACL, spoof/bucket, theft ownership, timed read-only inventory, provider ID, radar evidence
+G6.6 NUI mock: create, revision, role correction, scene GPS, record linking, evidence register, management/closure and confirmation
+[UB G6.6] tests/test_police_g6_6_server.lua:51: assertion failed!
+[UB G6.6] tests/test_police_g6_6_server.lua:57: assertion failed!
+[UB G6.6] tests/test_police_g6_6_server.lua:60: assertion failed!
+[UB G6.6] tests/test_police_g6_6_server.lua:64: assertion failed!
+G6.6 server mock: scoped cases, rank/duty, stale revisions, server scene coordinates, verified roles/correction, source linking, evidence no replay/cash disposition, review/close/reopen, reassignment, redacted dossier/history
+F4 item whitelist/merge, caller and character checks, after-consumption needs and bounded heal effects passed
+F8 shared dialog mock: focus, stale/disabled selection, callback, numeric bounds, select value, cancel, owner guard
+F7.1 freight NUI mock: separate NPC assignment, cooldown, shared cap, active state, stock menu, explicit cancel, Escape
+F8 common NUI mock: readonly context, stale close, no double submit, alert, form, empty list, Escape
+F1 business mock: browse, locality, level, 3-slot limit, tax, private consent, replay, 60% buyback, revision, review lock passed
+F2 mock: owner/revision, local money, price bounds, operating state, confirmation/expiry/replay, capital not profit, old owner isolation and ambiguous bank/save failures passed
+F5 NPC mock: 5:1 windows, persistent slot replay, owner revision, stock/price/cap, offline owner, policy/closed/pending guards, stale slot/rollback, revenue and tax passed
+F4 mock: customer location/ownership, item and capacity checks, server price/tax, replay/expiry, stock reservation rollback, bank/inventory/save ambiguity, owner revenue and tax once passed
+F3 mock: owner and quote validation, stock/cash limits, pickup timer, movement and abort, reconnect, delivery once, cancellation refund, write-off, SQL failure, revision isolation and depot permissions passed
+F8 domestic supply mock: quote discount, shortage, immutable source, atomic reservation, cancellation return, pickup consumption, delivery once
+E7.1 mocked lock authorization, rent consent, one payday charge, rent claim, private/state sale and replay passed
+E5.2 fuel unit tests passed
+E5.2 mocked flow tests passed
+E7 mocked garage ownership, occupied/blocked vehicle, persistence, retrieval, impound, release and purchase passed
+F6 job company mock: 22 defaults, one mapping, configuration bounds and revision, persistence, owner snapshot, pending transfer guard passed
+E6 maintenance calculations passed
+E6 mock service: confirmation, timer, cancel, movement, once-only debit and unresolved journal passed
+G6.5 tow mock: ACL and empty target, one request/worker, no direct bypass, timed load, transport blocks release, capped payday and no duplicate reward
+E8 tuning catalogue/effects tests passed
+E8 mock quote validation, cancellation, movement, once-only debit, garage/reload persistence and mechanic payout passed
+E8 mocked NUI preview/quote/confirm passed
+E5.2 mocked NUI tests passed
+F1 company admin mock: ACE, type/level/price, routing, vehicle, duplicate location, defaults, overrides passed
+F6 admin NUI bridge: ACE, focus/estate guard, selected configuration, refresh, map and close passed
+F4 mocked client bridge: canonical selected ID, receipt notification and owner/customer access passed
+F3 mocked client progress bridge: server token, focus restoration, cancel and GPS passed
+F2 mocked NUI owner access, operating state, capital quote, cents editing, ledger, sale block and selection isolation passed
+F4/F5 mocked retail NUI: visitor-only purchase, remote/closed guard, price/qty quote, tax receipt, sold-out and owner sales totals passed
+F3 mocked stock NUI depot choice, order price, location guards, GPS, pickup/delivery routes and progress visibility passed
+F1 mocked NUI list/filter, total price, limit, local purchase and owner controls passed
+F6 shared estate admin NUI: editable fields, revision, explicit map/reset confirmation and ESC passed
+69 mock test files passed.

@@ -1,0 +1,30 @@
+> HISTORIJSKA DOKUMENTACIJA. Za trenutnu kumulativnu instalaciju koristi README_F8.md.
+
+# UnitedBalkan E6 – kilometraža, kvarovi, održavanje i mehaničar
+
+**Kumulativni TEST paket (E5.3 + E6).** Ne kombinuj stare ZIP-ove sa ovim. Nije kompletnan FXServer/Qbox framework niti je testiran u GTA/FiveM igri. Svi raniji aktivni resursi su sačuvani, kao i devet izdvojenih legacy resursa. E7 (garaže, parking i zapljena) nije dio ove faze.
+
+## Instalacija (posebno jer prethodne verzije nisu isprobane)
+1. Backup servera/baze. Prvo zaseban testni server i testna baza.
+2. Osiguraj postojeće Qbox + odgovarajući Qbox SQL, ox_lib, oxmysql, ox_inventory, qbx_vehiclekeys i OneSync; MariaDB 10.5+ sa dozvolama za CREATE ROUTINE/TRIGGER.
+3. **Ako UB migracije nikada nisu izvršene:** odaberi bazu sa postojećom čistom Qbox shemom, izvrši `sql/INSTALL_FRESH_E6.sql` u klijentu koji staje na prvoj grešci. Ne forsiraj preflight. Ako UB migracije već postoje, koristi `sql/MIGRATION_ORDER.txt` i primijeni samo nedostajuće; stare migracije nisu sve idempotentne. Ako je E5.3 kompletno instaliran, jedina nova migracija je `resources/ub_vehicles/sql/ub_vehicles_E6.sql`.
+4. Izvrši `sql/VERIFY_E6.sql`; provjeri prazne missing table/column rezultate, duplikate tablica, proceduru, sedam triggera i neriješene servisne račune.
+5. U postojeću ox_inventory/data/items.lua return tabelu dodaj samo ub_document iz resources/ub_documents/install/items.lua. Nemoj zamijeniti cijeli fajl.
+6. Zamijeni UB resurse iz `resources/`; nemoj pokretati `legacy_resources/` ili `review_disabled/`. Sačuvaj server.cfg, endpoint, license, DB string i admin postavke. Ukloni duple stare UB ensure linije i uključi `exec ub_e6.cfg` (osnovne Qbox ensure linije samo jednom). Ne pokreći paralelne skripte koje upravljaju istim privatnim vozilima, gorivom/garážama ili novcem bez provjere kompatibilnosti.
+7. Pokreni test server; u konzoli `ubcheck`. Uspješan ubcheck nije zamjena za igru. Nastavi s testovima ispod.
+
+## E6
+- Odometer po VIN-u u bazi; server mjeri pređenu udaljenost svakih pet sekundi. Odbacuje prevelike skokove/duge pauze. To je približna map kilometraža (ne precizan GPS trag), samo za privatna vozila spawnovana kroz UB. Stara vozila počinju od 0 km; ne izmišljamo historiju.
+- Redovni servis (map km): standard 120, motocikli/skuteri 90, kombi 150, kamion/autobus 180, poljoprivredna 100, brodovi 160, avio 200. Upozorenje na 80%, servis dospio na 100%, kvar cestovnih vozila na 150% kad se zaustave. Brodovi/letjelice nemaju automatsko blokiranje motora zbog servisnog intervala. Gorivo i kvar dijele blokadu.
+- Trajno stanje guma/stakala po bitmaskama; samo negativne prijave od aktuelnog vozača koji je mrežni kontrolor. To nije potpuni anticheat: GTA klijentska fizika i model-specific stakla/gume traže test, šteta bez vozača možda nije uhvaćena. Popravak vraća stanje kroz autorizovanu reviziju. Engine/body postojeći server getters i DB; kompletna engine/body popravka se nudi samo kad dostupni serverski getteri i setteri, a nakon naplate se provjerava rezultat. Bez njih se plaća i radi samo redovni servis/gume/stakla; ranija E4.2 blokada respawna oštećenih motora na nepodržanim native-ima ostaje. Ne zaobilaziti tu blokadu dok se ne potvrdi valjana sinkronizacija na stvarnom serveru.
+- `/stanjevozila`, `/servis` (20 sekundi), `/servisponuda [ID] [cijena]`. Blipovi servisnih zona Burton, La Mesa, Harmony, Puerto Del Sol i LSIA, **draft koordinate za provjeru u igri**. Klubovi/garáže nisu servisi. Vlasnik mora izaći iz zaustavljenog vozila i potvrditi cijenu. Cijena 85$ za cestovni servis + 20$ po oštećenoj gumi, 15$ po staklu, uz cijenu engine/body popravke samo kada je dostupna. Plovila 150$, avio 220$ osnovna cijena. Sve promjenjivo u shared_maintenance.lua.
+- Putni mehaničar je ponovo aktivan: level 3, važeća B i fizička vozačka, Speedo flota, osnovica 49$ (ranije podešena randomizirana vrijednost), limit 700$ po paydayu za NPC, 6 paydaya do otkaza. /npckvar iz službenog Speeda dodijeli stvarno mrežno NPC vozilo u kvaru i GPS; parkiraj Speedo, priđi, /popravi 20 sekundi. 100$ do limita plus ranije podešena šansa za legalnu napojnicu 2–20$. NPC poziv trenutno kreira samo vozilo, nema zasebnog NPC pješaka/vanjskog modela vlasnika; koordinate i animacija provjeriti.
+- Popravke igrača: oboje uz vozilo, /popravi [ID vlasnika] [cijena] ili /servisponuda, vlasnik potvrđuje. Cijena 20–2000 po poslu, trošak dijelova 25%, mehaničaru 75% odmah u legalnom kešu, bez payday limita. Jednostrani client repair event nije dozvoljen. Nema naplate pri otkazu prije settlementa. Naplata iz banke vlasnika. Journal štiti od ponavljanja; ako Qbox debit/kredit i SQL nisu potpuno potvrđeni, operacija ostaje na ručnom pregledu. Administrator mora uskladiti stvarnu naplatu po ID-u; ne brisati journal ili ručno ponovno naplaćivati.
+- Raniji zaključani poslovi šlepa/DJ, ostali blokirani moduli i legacy skripte ostaju zaključani. README_E5_3 opisuje prethodno stanje i preostale nedovršene sisteme. Ovo ne znači da su sve ranije dogovorene specijalne radnje gotove.
+
+## Provjere prije produkcije
+- /ubcheck; registracija i login; kupovina vozila, ključevi, /v, gorivo; kilometraža prije/poslije vožnje, restart, crash/teleport, stanje guma/stakala prije/poslije restarta.
+- U test bazi postavi test vozilo neposredno pred servis (uz ugašen server), provjeri upozorenje, kvar pri zaustavljanju i ponovno pokretanje nakon servisa. Nemoj primijeniti test izmjene u produkciji.
+- U servisu: potvrda/odbijanje, naplata samo jednom, odlazak tokom 20 s, nedovoljna sredstva, paralelna kupovina goriva. Dva igrača: prava B dozvola, ponuda, potvrda, iznos 75%, odlazak, reconnect, limit NPC, odvojena napojnica.
+- /npckvar: GPS stvarno vozilo, pravi parking, /popravi 20s, jedno evidentiranje do payday limita, poništenje poziva; provjeri da na pozicijama nema prepreka i NPC vozilo nije dostupno za vožnju.
+- Testirati sve prethodne faze B–E5 (README_E5_3), posebno SQL na stvarnoj verziji MariaDB i runtime native dostupnost. Ovdje testirano samo statički i mock logika, ne FXServer.

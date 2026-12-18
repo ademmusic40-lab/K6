@@ -1,0 +1,23 @@
+K5.2 automated mock/static package checks (not live FXServer/CEF/MariaDB).
+145 tables; 1432 expected columns
+41 literal NUI calls checked; 17 boot entries checked.
+11 active + 9 quarantined resources; 325 Lua parses; 19 JS parses; 292 literal callbacks.
+0 errors; 0 warnings.
+UnitedBalkan shared theme: seven UI resources plus common dialog bridge for seven callers
+K5.2 dispatcher: head/occupant ACL, streamed access, temporary keys, expiration, /vr dispatch, /rac domains once
+K5.2 extra mapped slot, stable plate, active task preservation, idle reservation reset and permanent disable
+K5.2 private NUI search, ID/plate/CID binding, typed confirmation, cancel, owner server ID add
+K5.2 private RAC/RTC same entity damage preservation, occupied skip, missing spawn saved damage, explicit VR persistence, head ACL
+113 mock test files passed.
+K cumulative SQL exact migration sequence and active/quarantined layout verified
+Bank reward range contract verified across display, SQL constraints and settlement
+G9 crew tariff, individual payday cap, active-slot and protected cargo contracts verified
+H 19 canonical job tariffs/caps, 38 draft routes, separate bonus and idempotent receipt verified
+I court procedures, one probation, online payday contract, prison generations, bail conditions, work cap and fine CAS verified
+J durable staff duty, sanction, report revision, explicit head ACL and migration contract verified
+K mapping revision, history, cross-fleet validated parking, config and SQL ordering verified
+K3 map CAS/history, activation profile and boot ordering verified
+K4 canonical setting seed, bounds, H/G9 settlement and state asset price CAS contracts verified
+K5 convar ordering, no NPWD ensure, durable wallet migration and boot order verified
+K5.1 personal category config, item grant gate, boot ordering and TAB LEVEL header verified
+Prior negative-path mock logs (e.g. unconfirmed Ox hook) expected by regression tests; installed provider still requires validation.

@@ -1,0 +1,3 @@
+# B3 – razvojna verzija
+Primijeniti prethodne migracije, zatim sql/ub_core_B3.sql. Zamijeniti oba resursa. Offline transfer se čuva u redu i knjiži pri sljedećoj prijavi primaoca (provjera svakih 10 sekundi). Postojeći karakteri dobijaju brojeve migracijom; novi pri otvaranju banke. Uplata gotovine i dalje blokirana.
+Qbox Functions.Save i trajnost upisa nisu potvrđeni na stvarnom serveru. Nema atomske garancije između Qbox i SQL registra. Statusi debiting/crediting zahtijevaju ručnu provjeru nakon prekida; ne ponavljati naslijepo. Prije produkcije testirati restart, reconnect, paralelne transfere, nedovoljan saldo i greške baze. Historija prikazuje zadnjih 30 knjiženja, ne status reda. NUI nije dio B3.

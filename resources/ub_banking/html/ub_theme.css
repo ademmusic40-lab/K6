@@ -1,0 +1,38 @@
+/* UnitedBalkan shared NUI skin. Layout, state handling and semantic colors remain local. */
+:root{
+ --ub-panel:#111920;
+ --ub-surface:#1c2a34;
+ --ub-field:#14212a;
+ --ub-control:#223746;
+ --ub-line:#345064;
+ --ub-text:#eaf3f9;
+ --ub-muted:#a6c1d0;
+ --ub-accent:#62e3b5;
+ --ub-primary:#17604d;
+ --ub-hover:#31536a;
+ --ub-danger:#55313a;
+ --ub-danger-line:#874851;
+ --ub-radius:15px;
+ --ub-control-radius:8px;
+}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ub-text);background:transparent}
+main,main#estate,main#tuning{background:var(--ub-panel);border:1px solid var(--ub-line);border-radius:var(--ub-radius);box-shadow:0 24px 90px #000a;color:var(--ub-text)}
+main header small,main header .brand,main header .brand span,main header small span{color:var(--ub-accent);font-weight:650;letter-spacing:.06em}
+main small,main footer{color:var(--ub-muted)}
+main button,main select,main input:not([type=range]):not([type=checkbox]){font-family:inherit;border-radius:var(--ub-control-radius)}
+main button{background:var(--ub-control);border:1px solid var(--ub-line);color:var(--ub-text)}
+main button:hover:not(:disabled),main nav button:hover:not(:disabled){background:var(--ub-hover);border-color:var(--ub-accent)}
+main button:focus-visible,main input:focus-visible,main select:focus-visible{outline:2px solid var(--ub-accent);outline-offset:2px}
+main button.primary,main button#buy,main button#yes,main button#next{background:var(--ub-primary);border:1px solid #26856c;color:var(--ub-text)}
+main button.primary:hover:not(:disabled),main button#buy:hover:not(:disabled),main button#next:hover:not(:disabled){background:#217a61}
+main button.danger,main#panel button#cancel{background:var(--ub-danger);border:1px solid var(--ub-danger-line);color:var(--ub-text)}
+main button.active,main nav button.active,main #options button.selected,main #list button.selected{background:#28463e;border:1px solid var(--ub-accent);color:var(--ub-text);outline:none}
+main input:not([type=range]):not([type=checkbox]),main select{background:var(--ub-field);border:1px solid var(--ub-line);color:var(--ub-text)}
+main input[type=range],main input[type=checkbox]{accent-color:var(--ub-accent)}
+main .card,main .tank,main .metrics>div,main .tune-part,main .tune-summary{background:var(--ub-surface);border:1px solid var(--ub-line)}
+main .value,main h2 span,main .tune-summary strong,main #cost strong,main #list span:last-child{color:var(--ub-accent)}
+main#panel header{color:var(--ub-accent)}
+main#panel #options button:not(.selected){background:var(--ub-surface);color:var(--ub-text)}
+main#panel #progress{color:var(--ub-muted)}
+main>aside:not(#hud){background:var(--ub-surface)}
+main button:disabled{opacity:.45;cursor:not-allowed}

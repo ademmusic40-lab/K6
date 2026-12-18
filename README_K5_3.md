@@ -1,0 +1,23 @@
+# UnitedBalkan K5.3 — interaktivni NUI, chat prijedlozi i privremena Admin vozila
+
+Kumulativna verzija na K5.2; ne mijenja SQL migracije. Ne pokretati ponovo fresh SQL na postojećoj bazi. Kopiraj aktualne UB resurse uz prethodni backup; zadrži postojeće server.cfg i vanjske dependency resurse. Primijeni nove postavke iz ub_k5.cfg (ne duplicirati cijeli cfg preko vlastitih izmjena). NPWD ostaje van aktivnih resursa.
+
+## Tipkovnica
+- Zajednički NUI (/rever, /koristi, /admin, meni organizacije, poslova i ostali koji koriste UBUI): strelice gore/dolje prelaze samo aktivne redove, kruže, održavaju vidljivi odabir; Enter potvrđuje izabrani red; lijevo/Backspace vraća nazad ako postoji; Escape zatvara ako je dozvoljeno. Alert sa odustajanjem prvo fokusira Odustani. Unosi zadržavaju uobičajene kontrole.
+- Zasebni paneli autoškole, banke, nekretnina/firmi/salona, goriva/tuninga: strelice prelaze vidljive aktivne kontrole, Enter aktivira fokusirano dugme, Home/End idu na početak/kraj; Tab i Shift+Tab za ulazak/izlazak iz polja. Na tekstualnom/brojčanom/select polju strelice ostaju prirodne. Escape zadržava originalnu logiku.
+- HUD, pasivni prikazi i audio nisu interaktivni. Vanjski ox_inventory/Qbox NUI nisu mijenjani.
+
+## Chat
+Prijedlozi su filter vidljivosti, NE dozvola za izvršenje. Server iz aktivnog karaktera i baze određuje javne, službene, policijske (čin + odgovarajuća dužnost), ilegalne (level/specijalizacija), vlasničke slotove i administratorske prijedloge. Osvježavanje nakon posla/dužnosti i periodično 15–19 s; provjere fizičke lokacije, dozvole, trenutne radnje i aktivnih ugovora ostaju unutar pojedinačne komande. Nepoznate vanjske komande nisu na listi. Ako imaš konkretne javne komande van UB, dodaj ih u set ub_public_chat_commands "me do" samo ako ih stvarno imaš i namijenjene su svima.
+Stock FiveM chat sam objavljuje sve registrirane komande. Ugrađeni fallback u ub_core brzo uklanja nedozvoljene prijedloge, ali za **strogo filtriranje bez kratkotrajnog prikaza pri auto-discovery** treba primijeniti sljedeće na stvarni vanjski chat resurs:
+1. Zaustavi server i napravi backup chat resursa. Iz korijena ovog ZIP-a pokreni `python install_chat_gate.py /putanja/do/resources/[system]/chat` (navedi stvarnu putanju, odgovarajuću svom serveru).
+2. Ili ručno kopiraj resources/ub_core/install/ub_suggestion_gate.lua u direktorij chat; u chat fxmanifest.lua dodaj `client_script 'ub_suggestion_gate.lua'` PRIJE postojećeg client_script/client_scripts bloka. Helper zadržava backup manifesta i ne mijenja druge datoteke chata.
+3. Pokreni chat i ub_core; provjeri kao običan igrač i glavni admin. Adapter namjerno odbija suggestion adds dok ub_core ne učita dozvole, ne blokira obične chat poruke.
+Ako koristiš drugi chat UI, potrebno je prilagoditi njegov konkretni protokol. Stock chat datoteke nisu uključene u UB paket.
+
+## Admin vozila
+- /aveh adder (GTA model ime, uključujući instalirane add-on modele); /aveh dinghy boat, /aveh frogger heli. Automatski se pokušava prepoznati tip, opcionalni drugi argument preuzima ručno izabran tip. Model mora postojati kod administratora i podržavati OneSync server setter. Za prikolice i vozove može biti potreban eksplicitan tip; ne obećava se da svaki specijalni model radi na svakom FiveM buildu. Spawn se radi 6 m ispred admina; za letjelice/vodu idi na odgovarajući prostor.
+- /adveh ukloni vlastito privremeno vozilo kada je PRAZNO. Novi spawn zamjenjuje samo prethodno prazno vozilo. Jedno po administratoru. Meni /flotaadmin sadrži obje radnje.
+- Samo glavni admin (ub.org.head ili ub.admin.head) koji je živ, u glavnom svijetu, sa aktivnim karakterom, bez pritvora može pokrenuti spawn. Samo on ima pravo voziti svoje Admin vozilo. Drugi mogu biti putnici, ali se pokušaj vožnje blokira; ako se nađu na vozačkom mjestu, server i klijent ih izbacuju i prikazuju upozorenje. Server registrira model, entity i net ID, ne prihvata klijentsku statebag tvrdnju kao autorizaciju. Privremeno vozilo izuzeto od krađe/zapljene kroz canonical IsProtectedServiceVehicle.
+- /vr radi za vlastito Admin vozilo. /rtc ne postoji za privremena vozila (nemaju stalni parking), /rac i payday ih ne spremaju/resetiraju. Nema vlasničkog slota, DB unosa, profita ni trajnog parkinga. Kada vlasnik ode/izgubi ovlast, vozilo se blokira i uklanja čim je prazno; stop resursa uklanja registrirane entitete.
+- Test na stvarnom serveru: običan igrač ne vidi /aveh i ne može spawnovati; admin /aveh adder, izađe, igrač pokuša sjesti za volan (upozorenje), pokuša kao putnik, admin /vr, /adveh nakon izlaska; onda model aviona/čamca. Provjeri stock chat gate sa dva klijenta i NUI scroll/Enter/Tab u svim modulima. Nije izvršen live FiveM/CEF/MariaDB test.

@@ -1,0 +1,1 @@
+-- E7: The unified garage menu is implemented in ub_vehicles/client/garages.lua.

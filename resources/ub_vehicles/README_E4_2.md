@@ -1,0 +1,5 @@
+# E4.2
+Apply SQL after E4.1. Keep ub_core E4.1. Claims remain disabled by default.
+ACE: add_ace group.admin ub.insurance.approve allow
+Admin after inspecting incident: /ubapproveclaim SERVER_ID PLATE reason (120s, exact health and policy, single use). Console also supported. Approval log is audit only; approvals expire on restart.
+Server samples tracked engine/body health every 5 seconds, only decreases stored health; authorized insurance repair resets it. Damaged spawn fails closed if server setters are unavailable or verification fails. Existing external mechanic repairs need integration. No client health events accepted. No automatic intent detection. No guaranteed final snapshot on crash/deletion; tyres, deformation, fuel not persisted. Existing entities after resource restart are not adopted as trusted. Test OneSync natives and SQL before enabling claims. Non-atomic money operations remain manual reconciliation. Test damage, respawn, repeated claim, restart, insufficient budget, changed health after approval, unauthorized command. Do not deploy to production without testing.

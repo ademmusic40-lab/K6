@@ -1,0 +1,32 @@
+> HISTORIJSKA DOKUMENTACIJA. Za trenutnu kumulativnu instalaciju koristi README_F8.md.
+
+# UnitedBalkan E7.1 – vanjski parking i zajednički NUI nekretnina
+
+**Kumulativni TEST paket** svih prethodnih faza do E7.1. Bez kompletnih Qbox/FXServer zavisnosti. Nije testiran u GTA/FiveM igri ili na stvarnoj MariaDB bazi.
+
+## Instalacija na TEST server
+- Backup servera i baze. Čista Qbox shema + MariaDB 10.5+, ox_lib/oxmysql/ox_inventory/qbx_vehiclekeys, OneSync. Sve prethodne faze još nisu ingame provjerene.
+- Nova instalacija: izvrši sql/INSTALL_FRESH_E7_1.sql (s prekidom na prvoj grešci, nikada --force). Ako je E7 već kompletno instaliran, jedina nova migracija je resources/ub_vehicles/sql/ub_estates_E7_1.sql. Za djelimične/starije verzije primijeni stvarno nedostajuće migracije iz sql/MIGRATION_ORDER.txt. Ne ponavljaj stare ne-idempotentne ALTER naredbe.
+- Pokreni sql/VERIFY_E7_1.sql, provjeri missing kolone/tabele, duplikate, nedosljedne vehicle state zapise, pending journal, eventualno više legacy najamnih ugovora za istu nekretninu. DB migracija starih validnih stanara zadržava stare ugovore; ne briše ih i ne izmišlja nove rente. Novi najam: jedan aktivan po objektu, jedan objekt i jedna zasebna garaža po stanaru.
+- Ubaci ub_document iz resources/ub_documents/install/items.lua u postojeću ox_inventory items tabelu. Zamijeni UB resurse iz resources/; sačuvaj server.cfg DB string, licence, endpoint, admin. Ne pokreći legacy_resources/ niti review_disabled/. Uključi exec ub_e7_1.cfg bez duplih ensure za Qbox.
+- Ne pokreći paralelne resurse koji samostalno spawnaju/spremaju/imaju kontrolu privatnih vozila (qbx_garages, drugi fuel/impound/persistence). Provjeri potrebne Qbox zavisnosti prije isključenja bilo čega.
+- ubcheck, ingame testovi iz prethodnih README i ove verzije.
+
+## Javne garaže isključene
+- U svim javnim garažama, marini, hangaru i depou zabranjeno je **novo spremanje vozila**. Stari SQL redovi se ne brišu: ranije spremljena vozila moguće je samo preuzeti. Prazne javne garaže nemaju blip/listu. /parkiraj čuva stvarnu serversku vanjsku lokaciju kao u E7.
+- Policijski depo ostaje za plaćanje zapljene i jedno preuzimanje nakon oslobađanja. Nema besplatnog javnog parkiranja u depou.
+- Privatne garaže 2/10 mjesta ostaju, koristeći E7 provjeru VIN-a, tipa vozila, slobodnog izlaza i kapaciteta. Otključavanje privatne garaže je eksplicitna dozvola gostima za novo spremanje dok ima mjesta; zaključaj da pristup bude samo vlasniku/aktivnom stanaru. Gosti nakon zaključavanja mogu pokupiti isključivo svoju ranije spremljenu imovinu. Privatne garaže ostaju vanjski meni, nema fizičkih enterijera. Spremanje samo u pravilnoj domeni; lokacije još zahtijevaju mapiranje.
+
+## Jedinstveni vlasnički NUI
+- /nekretnine, /kuca, /stan, /vikendica, /bizz, /garaze. /garaza i E na lokaciji otvaraju isti vlasnički NUI za privatne garaže; tipka „Vozila u garaži” otvara stvarnu listu vozila. Stari javni depo samo kolekcijski meni.
+- GPS, stanje zaključavanja, cijena, najam i aktivni ugovor, kupovina, prodaja drugom igraču, prodaja državi, dopuštanje/zabrana novih najamnih ugovora, promjena cijene, otkaz vlastitog najma, naplata najamnine. Kuće/stanovi – ulaz u postojeći enterijer. Standardni vlasnik/stanar uvijek ima pristup; gosti samo kada je otključano. Biznis panel upravlja vlasništvom i ugovorima, ne aktivira stare poslovne radnje, inventare, kasu ili alarm iz legacy implementacije.
+- Kuća/stan s malom garažom prenose se zajedno. Mala garaža ima vlastito zaključavanje, ali nema nezavisnu prodaju/rentanje (NUI vodi na povezanu nekretninu). Stanar nekretnine dobija pristup garaži. Velika privatna se prodaje/renta samostalno.
+- Kupovina i privatna prodaja: bankovno plaćanje, porez obračunat iz core ekonomije, cijena osnovne imovine ili dogovorena cijena (do $1.000.000 ukupne transakcije); kupac i prodavac kod objekta, kupac potvrđuje ID ponude (30 sekundi), provjera levela i limita (jedna kuća, stan, vikendica, do 3 firme; garaža level 8). Prodaja državi 50% originalne cijene, budžetski debit pa bankovni kredit, bez ponavljanja na grešci. Država dobija novac od kupovine državne imovine i porez.
+- Za prodaju/transfer, aktivni najam, zauzet interijer, sadržaj sefa, stock, dodaci u skladištu ili spremljena vozila u garaži / povezanoj garaži blokiraju transakciju (ne brišemo tuđu imovinu). Legacy sef/alarm su i dalje zaključani; ako postoje raniji sadržaji, potrebno ručno uskladiti/omogućiti siguran pristup prije prodaje.
+- Najam: vlasnik postavlja 10–5000$ po paydayu ili 0 za zabranu novih ugovora; postojeći ugovor zadržava ugovorenu cijenu. Najmoprimac potvrđuje cijenu kod objekta, ima dovoljno gotovine, plaća na narednom primljenom paydayu. Bez dovoljne gotovine ugovor se otkazuje, postojeći vlastiti automobili ostaju za preuzimanje. Ne naplaćuje se unaprijed, nema prisilnog izbacivanja iz enterijera usred RP (ponovni ulaz nakon otkaza blokiran ako zaključano). Najamnina se evidentira uz landlord CID čak i kad je offline; ručno preuzimanje u banku preko NUI ili /najamnina. Nema novih rent ugovora za neprodane državne objekte.
+- Finansijske operacije imaju trajne journal zapise. U slučaju nepodudarnosti Qbox/SQL/treasury, status ostaje pending/debited/review. Nikada ne ponavljati automatski ili brisati journal. E7/E6 ograničenja, npr. native health podrška i hot restart vozila, ostaju. Nijedan prodajni tok ne smije imati paralelan legacy handler koji direktno mijenja owner.
+
+## Testovi
+- Statički audit Lua/JS/manifest/callback/export; mock E7.1 public store odbijen, postojeća kolekcija i depo preuzimanje i dalje rade; lock vlasnik/ne-vlasnik, cijena najma, jedan debit po paydayu, isplata vlasniku, privatna prodaja uz potvrdu kupca, state buyback i ponavljanje tokena. Stvarni SQL i grafički NUI / enterijeri nisu izvršeni na FXServeru.
+- Ingame: /nekretnine, /kuca, /stan, /bizz, /garaza, /garaze, ESC i interakcija salona; provjeri focus i da se NUI zatvara. Svaki tip nekretnine, lock/unlock iz perspektive gosta, najam i otkaz, payday s offline vlasnikom i sa nedovoljno gotovine, zabrana prodaje dok aktivan najam ili postoji sadržaj. Prodaja igraču uz oba prisutna, odbij/istek tokena, isti slot/level blokiran, jedan transfer novca. Provjeri državni budžet prije/poslije.
+- Javna garaža nema novog spremanja; /parkiraj u vanjskom svijetu, puno gašenje/restart; E7 depo zapljena/naplata/preuzimanje. Privatna garaža tenant/owner/gost, dvije/deset pozicija, mapiranje i stvarne FiveM native funkcije.

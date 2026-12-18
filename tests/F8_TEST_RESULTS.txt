@@ -1,0 +1,72 @@
+69 tables; 613 expected columns
+38 literal NUI calls checked; 14 boot entries checked.
+9 active + 9 quarantined resources; 172 Lua parses; 18 JS parses; 89 literal callbacks.
+0 errors; 0 warnings.
+UnitedBalkan shared theme: seven UI resources plus common dialog bridge for seven callers
+E9 payday precheck, job snapshot race, base + earnings, replay, rent/finance failure, identity, unemployment passed
+[UB F8] STRUKTURA OK | 0 grešaka, 5 upozorenja. Payday: spreman
+[UB F8 WARN] F7.1: očekivano 15 NPC ruta
+[UB F8 WARN] Flota isključena konfiguracijom
+[UB F8 WARN] Isplata osiguranja isključena konfiguracijom
+[UB F8 WARN] NPC prodaja isključena konfiguracijom
+[UB F8 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB F8] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB F8] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB F8 ERROR] Nedostaje ub_payday_runs.stage
+[UB F8 WARN] F7.1: očekivano 15 NPC ruta
+[UB F8 WARN] Flota isključena konfiguracijom
+[UB F8 WARN] Isplata osiguranja isključena konfiguracijom
+[UB F8 WARN] NPC prodaja isključena konfiguracijom
+[UB F8 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB F8] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB F8] BLOKIRAN | 1 grešaka, 5 upozorenja. Payday: pauza
+[UB F8 ERROR] Nedostaje jedinstveni indeks ub_payday_runs.PRIMARY
+[UB F8 WARN] F7.1: očekivano 15 NPC ruta
+[UB F8 WARN] Flota isključena konfiguracijom
+[UB F8 WARN] Isplata osiguranja isključena konfiguracijom
+[UB F8 WARN] NPC prodaja isključena konfiguracijom
+[UB F8 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB F8] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+[UB F8] STRUKTURA OK | 0 grešaka, 5 upozorenja. Payday: spreman
+[UB F8 WARN] F7.1: očekivano 15 NPC ruta
+[UB F8 WARN] Flota isključena konfiguracijom
+[UB F8 WARN] Isplata osiguranja isključena konfiguracijom
+[UB F8 WARN] NPC prodaja isključena konfiguracijom
+[UB F8 WARN] Opcionalni xsound nije pokrenut (VIP audio)
+[UB F8] Ovo nije potvrda da su SQL transakcije i gameplay testirani.
+E9 preflight readiness, permission, missing migration/index, dependency and conflict tests passed
+E9 VIP expiry, invalid tier, authorization, revoke, character change tests passed
+F7 freight mock: signed-in driver, reservation, arrival, time, travel, cancellation, teleport, replay
+E5.3 mocked job arrival/timer/replay/character tests passed
+F7.1 NPC mock: random server selection, explicit-key rejection, no repeat, toggle, independent stock, cooldown, shared limit, replay
+F4 item whitelist/merge, caller and character checks, after-consumption needs and bounded heal effects passed
+F8 shared dialog mock: focus, stale/disabled selection, callback, numeric bounds, select value, cancel, owner guard
+F7.1 freight NUI mock: separate NPC assignment, cooldown, shared cap, active state, stock menu, explicit cancel, Escape
+F8 common NUI mock: readonly context, stale close, no double submit, alert, form, empty list, Escape
+F1 business mock: browse, locality, level, 3-slot limit, tax, private consent, replay, 60% buyback, revision, review lock passed
+F2 mock: owner/revision, local money, price bounds, operating state, confirmation/expiry/replay, capital not profit, old owner isolation and ambiguous bank/save failures passed
+F5 NPC mock: 5:1 windows, persistent slot replay, owner revision, stock/price/cap, offline owner, policy/closed/pending guards, stale slot/rollback, revenue and tax passed
+F4 mock: customer location/ownership, item and capacity checks, server price/tax, replay/expiry, stock reservation rollback, bank/inventory/save ambiguity, owner revenue and tax once passed
+F3 mock: owner and quote validation, stock/cash limits, pickup timer, movement and abort, reconnect, delivery once, cancellation refund, write-off, SQL failure, revision isolation and depot permissions passed
+F8 domestic supply mock: quote discount, shortage, immutable source, atomic reservation, cancellation return, pickup consumption, delivery once
+E7.1 mocked lock authorization, rent consent, one payday charge, rent claim, private/state sale and replay passed
+E5.2 fuel unit tests passed
+E5.2 mocked flow tests passed
+E7 mocked garage ownership, occupied/blocked vehicle, persistence, retrieval, impound, release and purchase passed
+F6 job company mock: 22 defaults, one mapping, configuration bounds and revision, persistence, owner snapshot, pending transfer guard passed
+E6 maintenance calculations passed
+E6 mock service: confirmation, timer, cancel, movement, once-only debit and unresolved journal passed
+E8 tuning catalogue/effects tests passed
+E8 mock quote validation, cancellation, movement, once-only debit, garage/reload persistence and mechanic payout passed
+E8 mocked NUI preview/quote/confirm passed
+E5.2 mocked NUI tests passed
+F1 company admin mock: ACE, type/level/price, routing, vehicle, duplicate location, defaults, overrides passed
+F6 admin NUI bridge: ACE, focus/estate guard, selected configuration, refresh, map and close passed
+F4 mocked client bridge: canonical selected ID, receipt notification and owner/customer access passed
+F3 mocked client progress bridge: server token, focus restoration, cancel and GPS passed
+F2 mocked NUI owner access, operating state, capital quote, cents editing, ledger, sale block and selection isolation passed
+F4/F5 mocked retail NUI: visitor-only purchase, remote/closed guard, price/qty quote, tax receipt, sold-out and owner sales totals passed
+F3 mocked stock NUI depot choice, order price, location guards, GPS, pickup/delivery routes and progress visibility passed
+F1 mocked NUI list/filter, total price, limit, local purchase and owner controls passed
+F6 shared estate admin NUI: editable fields, revision, explicit map/reset confirmation and ESC passed
+35 mock test files passed.

@@ -1,0 +1,45 @@
+> HISTORIJSKA DOKUMENTACIJA. Za trenutnu kumulativnu instalaciju koristi README_F8.md.
+
+# UnitedBalkan E9 — integracija A–E, TEST paket
+
+**Kumulativna verzija, uključuje E8.** Ne sabirati ZIP pakete iz prethodnih faza. Ovo nisu gotov FXServer i Qbox framework; ovo su UB resursi sa migracijama i testnim profilom. E9 je integracijska revizija, ne nova grupa poslova niti potvrda da je server spreman za otvaranje.
+
+## 1. Instalacija — obavezno zaseban TEST server
+
+1. Sačuvaj backup originalnog gamemodea, postojećeg server.cfg i baze. Za nove testove koristi novu bazu/instancu; ne pokreći migracije nad jedinim primjerkom baze.
+2. Potreban normalno konfigurisan Qbox i njegov SQL (players, player_vehicles), ox_lib, oxmysql, ox_inventory, qbx_vehiclekeys i OneSync. MariaDB 10.5+, InnoDB, CREATE ROUTINE / TRIGGER dozvole. Ovaj paket ne sadrži framework, server key, txAdmin, konekciju prema bazi ni korisničke podatke.
+3. Ako NEMA UB tabela ili UB kolona od ranije: izvrši **sql/INSTALL_FRESH_E9.sql** u već instaliranoj čistoj Qbox bazi, klijent mora stati na prvoj SQL grešci. Ne zaobilaziti preflight i ne koristiti --force. DDL nije jedna transakcija; oporavak je backup.
+4. Ako si već kompletno instalirao E8: **samo** resources/ub_core/sql/ub_core_E9.sql. Ako imaš djelimičnu/stariju instalaciju, pregledaj sql/MIGRATION_ORDER.txt (28 migracija) i izvrši samo nedostajuće. Nisu sve stare migracije idempotentne.
+5. Pokreni sql/VERIFY_E9.sql. Prva dva rezultata moraju biti prazna; 7 triggera i procedura ub_state_post moraju biti prisutni; budžet id=1 mora postojati. Ostale rezultate pregledaj pojedinačno. Pending transakcije nisu za slijepo brisanje, dodavanje novca, promjenu statusa ili ponavljanje.
+6. U ox_inventory/data/items.lua unutar postojeće tabele dodaj samo ub_document iz resources/ub_documents/install/items.lua. Ne zamjenjuj cijeli items.lua. Pregledaj i Qbox konfiguraciju početnog novca ($500 cash, $0 bank je postavka u UB konfiguraciji, ali Qbox kreira karakter i mora biti odgovarajuće podešen), smrti, inventara i persistence-a.
+7. Zaustavljen server: zamijeni 9 UB foldera iz resources/. **Ne kopiraj legacy_resources/ ni review_disabled/ kao aktivne resurse.** Ukloni stare UB ensure linije i ensure grupe koje bi učitale stare verzije. Kopiraj ub_e9.cfg kraj svog server.cfg; dodaj jednom exec ub_e9.cfg. Zavisnosti osiguraj samo jednom. Nemoj uklanjati Qbox framework, core, inventory, keys.
+8. UB preuzima kupovinu, spremanje, gorivo i tuning vozila; ne smiju istovremeno raditi nezavisni qbx_garages/qb-garages, ox_fuel/LegacyFuel/ps-fuel/qb-fuel, qbx/qb-vehicleshop, qb-mechanicjob/qb-customs/qb-bennys. Ako druga skripta zavisi od njih, uskladi integraciju prije isključivanja. Lista konflikata nije potpuna; pregledaj vlastite resurse.
+9. Pokreni cijeli TEST FXServer, ne hot restart pojedinačnih resursa usred transakcije ili dok igrači sjede u vozilima / borave u interijerima. Sačekaj automatsku provjeru (prvi pokušaj nakon 15 s, potom svakih 60 s). Izvrši **ubcheck** i **ubpending** u serverskoj konzoli. Dodatna ACE dozvola ub.diagnostics samo za pouzdane admine omogućava /ubcheck; ubpending ostaje console-only.
+10. Slijedi TEST_PLAN_E9.md. Pošalji rezultate ubcheck, ubpending i prve greške iz serverske konzole (bez licence, connection stringa, IP-a i tokena). Nemoj otvarati server javno prije funkcionalnih testova.
+
+## 2. Šta je konkretno promijenjeno
+
+- 53 očekivane tabele i 419 kolona iz 28 DDL migracija; automatski generisan schema contract, provjera InnoDB, ključnih jedinstvenih indeksa, triggera, procedure, budžeta, zapisa goriva, stavke ub_document, stanja resursa i poznatih konfliktnih skripti. Ovo je provjera strukture, ne dokaz semantike svake SQL naredbe. Ako schema ili zavisnosti nisu spremne, payday je blokiran prije kreiranja novog obračuna. Ostali resursi i dalje trebaju uredno instalirane migracije.
+- Payday: provjeri otvorenu finansijsku operaciju i prethodni pending obračun prije nove isplate. Faze claimed, job_started, job_paid, rent_started, rent_settled, finance_started, finance_settled, progress_started, completed. Snapshot osnovice i zarade posla + reset zarade i povećanje staža je jedan multi-table SQL UPDATE sa CAS zaštitom. Istovremeni završetak zadatka ima do tri pokušaja prije naplate. Ako se karakter promijeni između faza, postupak se zaustavlja. Level/respekt, reset aktivnih minuta i completed zapis završavaju se jednim SQL upitom tek nakon naplate/renta/finansija. Posljednja faza je dokaz pokušaja, nije uvijek dokaz finansijskog ishoda.
+- Qbox stanje novca i UB SQL još nemaju zajedničku atomsku transakciju. U slučaju nepoznatog ishoda, journal ostaje pending. Admin upoređuje Qbox stanje, prethodni backup i ub_core_money/status/faze; ne resetuje zapise naslijepo. Postojeći pending dobija stage legacy_unknown. Ako nedostaje zavisnost na satnoj granici, taj obračun se ne pokreće, radne minute i zarada ostaju za narednu kvalifikovanu satnu granicu; nema automatskog catch-up za propušteni sat. Pravilo ostaje 30 aktivnih minuta i jedna isplata na sat.
+- Uklonjeni nepotrebni pozivi prema karantinskim resursima; prethodna dva upozorenja: restockNearestBiz (blokirani legacy posao) sada direktno prikaže status u klijentu; saveVehicleDamage poziv postoji u karantinskom ub_factions i nije aktivan UB event. Audit sada razlikuje aktivne od karantinskih resursa, ne vraća nesigurni događaj za oštećenja vozila.
+- Biro rada jasno označava šlepu i DJ kao nedostupne (stari ugovori ostaju za otkaz/administrativnu provjeru), a ilegalne poslove kao planirane. Server blokira i pokušaje generičkih zadataka za zaključane poslove. Mehaničar i drvosječa ostaju aktivni kao E6/E8.
+- VIP: SQL status i istek osvježeni najkasnije svakih 30 s i pri validnom učitavanju karaktera; direktan provjeravački export; validacija tier 0/1/2, /dajvip [ID] [0/1/2] [0–3650 dana], 0 dana je bez isteka, tier 0 ukida VIP. Bez novih donatorskih slotova; stari slotovi nisu obrisani jer bi mogli blokirati pristup postojećim vozilima. Uklonjen stari klijentski događaj za promjenu tablice. Dodatni xsound je opcionalan; ako ga nema, audio meni ne poziva nedostajući export. Boombox prop je lokalni kozmetički prikaz, efekti se gase pri izlasku/isteku/restartu. Zvučna reprodukcija zahtijeva ingame provjeru.
+- Cijene, osnovice, payday limiti, vozačke kategorije, privatne garaže, servis i tuning su prema prethodnim fazama. Javne garaže za nova spremanja ostaju zaključane; postojeći zapisi imaju put oslobađanja vozila kroz raniji E7 sistem. Ne mijenja se vlasništvo bez potvrde.
+
+## 3. Stanje faza i nezavršene funkcije (važno)
+
+| Faza | U testnom paketu | Nije potvrđeno / nije aktivno |
+|---|---|---|
+| A: core | profil, identitet, level, HUD, payday, audit | stvarni login, promjena karaktera, spawn i Qbox integracija |
+| B: ekonomija | legalna klasifikacija, bankovni računi, transferi, štednja/krediti, državna knjiga | pljačka 25%, pranje ilegalnog novca, policijska zapljena, stvarno oduzimanje imovine za kredit, NPC poslovanje; smrt/gotovina zavisi i od Qbox konfiguracije |
+| D: dokumenti | teorija, praktične draft rute, penali, fizički dokumenti, job gate | sve kategorije, rute i native provjera, puna policijska integracija |
+| Civilni poslovi | 24 konfiguracije, većina generički checkpoint zadaci; poseban drvosječa, vrtlar, mehaničar | šlepa i DJ blokirani; realistične posebne rute, rijetka riba/divljač, 7 riba u čamcu, preuzimanje prikolica, blindirani transport s pljačkom, stvarne NPC interakcije drugih poslova nisu kompletirani |
+| E: vozila i nekretnine | server katalog, kupovina, registracija, gorivo, servis, privatna garaža/depo, NUI vlasništva/najma, tuning | live synchronizacija, stvarni modeli, fizička mapa, osiguranje isplate isključene u TEST cfg; puni sistemi sefova, rent-a-car i privatnih firmi nisu završeni |
+| Ilegalni poslovi i policija | konfiguracije i plan | izvršenje/naplata blokirani, 9 legacy resursa isključeno |
+
+**Znači:** nema obećanja da su svi poslovi ili faze iz razgovora u punom RP obliku. E9 ne aktivira neprovjerene radnje radi prividne funkcionalnosti. Postupno implementirati i testirati poslije stabilizacije. Draft flote, praktični ispiti, radionice, pumpe i lokacije moraju se fizički provjeriti. Saloni i privatne nekretnine nisu automatski popunjeni: kreira ih ovlašten admin postojećim komandama (vidi TEST_PLAN_E9.md). Ne uvoditi produkcijski profil dok se to ne mapira i testira.
+
+## 4. Testovi izvršeni u ovoj reviziji
+
+Pokreni lokalno iz korijena paketa: python3 tests/run_all.py (Python 3, liblua5.4 i Node potrebni). Testovi su simulacije s lažnim SQL/Qbox/FiveM slojevima; nemaju pristup pravom GTA svijetu. Rezultati u tests/E9_TEST_RESULTS.txt. Sintaksna revizija uključuje i arhivirane Lua/JS fajlove; provjera poziva, manifest poveznica i NUI ruta se odnosi na aktivne resurse. Literalne provjere nisu statički dokaz svih dinamičkih poziva. U ovoj obradi nisu dostupni FXServer, Qbox, stvarni MariaDB server ni ingame render. Pokretanje na živom testnom serveru obavezno.
